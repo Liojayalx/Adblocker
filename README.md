@@ -4,7 +4,7 @@ A Safari **Content Blocker** app extension for iOS and macOS, written in Swift.
 Safari compiles `ContentBlocker/blockerList.json` into native rules, so blocking
 happens inside WebKit and no scripts run on pages.
 
-- `ContentBlocker/` – the extension: `blockerList.json` (55 third-party ad/tracker domains, ad path patterns, CSS element hiding) and a Swift request handler
+- `ContentBlocker/` – the extension: `blockerList.json` (third-party ad/tracker domains, ad path patterns, CSS element hiding) and a Swift request handler
 - `App/` – SwiftUI host app that shows status and reloads the rules
 - `project.yml` – XcodeGen spec
 
