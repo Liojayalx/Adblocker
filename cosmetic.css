@@ -1,0 +1,8 @@
+ins.adsbygoogle, .adsbygoogle, [id^="google_ads_"], [id^="div-gpt-ad"],
+iframe[src*="doubleclick.net"], iframe[src*="googlesyndication.com"],
+iframe[id^="google_ads_iframe"], .ad-banner, .ad-container, .ad-slot,
+.advert, .advertisement, .sponsored-ad, .banner-ad, .taboola, .trc_related_container,
+.OUTBRAIN, [data-ad-slot], [data-google-query-id], [aria-label="Advertisement"],
+a[href*="doubleclick.net/click"], a[href*="adservice.google"] {
+  display: none !important;
+}
