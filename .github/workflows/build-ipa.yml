@@ -1,0 +1,39 @@
+name: Build IPA
+
+on:
+  push:
+    branches: [main, claude/adblocker-i7nrg8]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Generate Xcode project
+        run: |
+          brew install xcodegen
+          xcodegen
+
+      - name: Archive (unsigned)
+        run: |
+          xcodebuild archive \
+            -project AdBlocker.xcodeproj \
+            -scheme AdBlocker \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -archivePath build/AdBlocker.xcarchive \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY=""
+
+      - name: Package IPA
+        run: |
+          mkdir -p Payload
+          cp -R build/AdBlocker.xcarchive/Products/Applications/AdBlocker.app Payload/
+          zip -qry AdBlocker.ipa Payload
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AdBlocker-unsigned-ipa
+          path: AdBlocker.ipa

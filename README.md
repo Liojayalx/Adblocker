@@ -14,3 +14,12 @@ happens inside WebKit and no scripts run on pages.
 3. Run on a device/simulator, then enable it: iOS *Settings › Apps › Safari › Extensions*, macOS *Safari › Settings › Extensions*
 
 Add rules to `blockerList.json` (Apple's [Content Blocker format](https://developer.apple.com/documentation/safariservices/creating-a-content-blocker)) and tap **Reload rules**.
+
+## Get an IPA (iOS)
+Building needs macOS, so this repo includes a GitHub Actions workflow (`.github/workflows/build-ipa.yml`)
+that produces an **unsigned** `AdBlocker.ipa`. Run it from the **Actions** tab (*Build IPA* › *Run workflow*)
+and download the `AdBlocker-unsigned-ipa` artifact.
+
+An unsigned IPA won't install as-is. Sign and install it with your Apple ID using
+[AltStore](https://altstore.io) or [Sideloadly](https://sideloadly.io) (free accounts expire after 7 days),
+or re-sign it with a paid developer account. Then enable it under *Settings › Apps › Safari › Extensions*.
