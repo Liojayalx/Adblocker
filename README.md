@@ -1,15 +1,16 @@
-# Simple AdBlocker
+# AdBlocker for Safari (native, no JavaScript)
 
-A Manifest V3 browser extension (Chrome, Edge, Brave) that:
+A Safari **Content Blocker** app extension for iOS and macOS, written in Swift.
+Safari compiles `ContentBlocker/blockerList.json` into native rules, so blocking
+happens inside WebKit and no scripts run on pages.
 
-- **Blocks** third-party requests to common ad/tracker domains (`rules/ads.json`, via `declarativeNetRequest`)
-- **Hides** leftover ad containers with cosmetic CSS (`cosmetic.css`)
-- Has a popup to **pause** blocking globally or **allowlist** the current site
-- Shows blocked-request count on the toolbar badge
+- `ContentBlocker/` – the extension: `blockerList.json` (55 third-party ad/tracker domains, ad path patterns, CSS element hiding) and a Swift request handler
+- `App/` – SwiftUI host app that shows status and reloads the rules
+- `project.yml` – XcodeGen spec
 
-## Install
-1. Open `chrome://extensions`, enable **Developer mode**
-2. **Load unpacked** and select this folder
+## Build (needs a Mac with Xcode 15+)
+1. `brew install xcodegen && xcodegen`
+2. Open `AdBlocker.xcodeproj`, set your Team and change the `com.example` bundle IDs (also update `extensionID` in `App/ContentView.swift`)
+3. Run on a device/simulator, then enable it: iOS *Settings › Apps › Safari › Extensions*, macOS *Safari › Settings › Extensions*
 
-## Extend
-Add domains to `rules/ads.json` (unique `id` per rule) or selectors to `cosmetic.css` (and mirror them in `content.js`'s revert list).
+Add rules to `blockerList.json` (Apple's [Content Blocker format](https://developer.apple.com/documentation/safariservices/creating-a-content-blocker)) and tap **Reload rules**.
