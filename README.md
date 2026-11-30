@@ -23,3 +23,9 @@ and download the `AdBlocker-unsigned-ipa` artifact.
 An unsigned IPA won't install as-is. Sign and install it with your Apple ID using
 [AltStore](https://altstore.io) or [Sideloadly](https://sideloadly.io) (free accounts expire after 7 days),
 or re-sign it with a paid developer account. Then enable it under *Settings › Apps › Safari › Extensions*.
+
+## System-wide DNS profile (all apps)
+`profiles/AdBlockerDNS.mobileconfig` points iOS DNS at AdGuard DNS (DNS-over-HTTPS), blocking ad and tracker domains in every app.
+Open the file on the iPhone (AirDrop/Files/Safari download) › *Settings › General › VPN & Device Management* › install,
+then it appears under *Settings › General › VPN & Device Management › DNS*. Remove it there any time.
+Limit: ads served from the app's own content hosts (e.g. TikTok in-feed video ads) can't be separated by DNS.
