@@ -1,0 +1,39 @@
+# Generate the Xcode project with: brew install xcodegen && xcodegen
+name: AdBlocker
+options:
+  bundleIdPrefix: com.example
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+    DEVELOPMENT_TEAM: ""   # set your Apple Developer Team ID
+targets:
+  AdBlocker:
+    type: application
+    supportedDestinations: [iOS, macOS]
+    deploymentTarget:
+      iOS: "16.0"
+      macOS: "13.0"
+    sources: [App]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.AdBlocker
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+    dependencies:
+      - target: ContentBlocker
+        embed: true
+  ContentBlocker:
+    type: app-extension
+    supportedDestinations: [iOS, macOS]
+    sources:
+      - ContentBlocker
+    info:
+      path: ContentBlocker/Info.plist
+      properties:
+        CFBundleDisplayName: AdBlocker
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.Safari.content-blocker
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).ContentBlockerRequestHandler
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.AdBlocker.ContentBlocker
